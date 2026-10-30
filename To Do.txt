@@ -1,0 +1,6 @@
+Microphone Input
+	Possible multiple inputs
+
+Visuals
+	Import multiple images
+	Visual intensity based on mic intensity
