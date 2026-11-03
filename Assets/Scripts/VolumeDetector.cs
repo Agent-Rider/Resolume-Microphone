@@ -3,20 +3,51 @@ using UnityEngine;
 public class VolumeDetector : MonoBehaviour
 {
     public int sample_window = 64;
+    private string[] microphones;
+    private int currentMic = 0;
+    private AudioClip micStream;
+    private bool inputChange = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        microphones = Microphone.devices;
+
+        for (int i = 0; i < microphones.Length; i++)
+        {
+            Debug.Log("Mic " + i + " = " + microphones[i]);
+        }
+
+        MicrophoneToAudioClip();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if(inputChange)
+        {
+            MicrophoneToAudioClip();
+            inputChange = false;
+        }
     }
 
-    public float GetVolume(int clip_position, AudioClip clip)
+    public void ChangeMic(int mic)
+    {
+        currentMic = mic - 1;
+        inputChange = true;
+    }
+
+    public void MicrophoneToAudioClip()
+    {
+        micStream = Microphone.Start(microphones[currentMic], true, 20, AudioSettings.outputSampleRate);
+    }
+
+    public float GetVolumeFromMic()
+    {
+        return GetVolumeFromAudioClip(Microphone.GetPosition(microphones[currentMic]), micStream);
+    }
+
+    public float GetVolumeFromAudioClip(int clip_position, AudioClip clip)
     {
         //get start position for audio clip
         int start_position = clip_position - sample_window;
