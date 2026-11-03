@@ -1,3 +1,11 @@
 ﻿<Solution>
+  <Project Path="com.stella3d.resolink.Runtime.csproj" />
+  <Project Path="com.stella3d.resolink.Editor.csproj" />
+  <Project Path="Klak.Spout.csproj" />
+  <Project Path="jp.keijiro.osc-jack.Runtime.csproj" />
+  <Project Path="Klak.Ndi.csproj" />
+  <Project Path="Klak.Ndi.Editor.csproj" />
+  <Project Path="Klak.Spout.Editor.csproj" />
+  <Project Path="jp.keijiro.osc-jack.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
 </Solution>
