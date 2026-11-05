@@ -11,14 +11,17 @@ public class VolumeDetector : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        microphones = Microphone.devices;
-
-        for (int i = 0; i < microphones.Length; i++)
+        if (Microphone.devices.Length > 0)
         {
-            Debug.Log("Mic " + i + " = " + microphones[i]);
-        }
+            microphones = Microphone.devices;
 
-        MicrophoneToAudioClip();
+            for (int i = 0; i < microphones.Length; i++)
+            {
+                Debug.Log("Mic " + i + " = " + microphones[i]);
+            }
+
+            MicrophoneToAudioClip();
+        }
     }
 
     // Update is called once per frame
