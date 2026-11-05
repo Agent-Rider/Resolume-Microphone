@@ -213,6 +213,7 @@ MonoBehaviour:
   minScale: {x: 1, y: 1}
   maxScale: {x: 2, y: 2}
   detector: {fileID: 1581582556}
+  volume_threshold: 0.3
 --- !u!114 &71083504
 MonoBehaviour:
   m_ObjectHideFlags: 0

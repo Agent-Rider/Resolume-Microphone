@@ -9,6 +9,10 @@ public class ManipulateFromAudio : MonoBehaviour
 
     [SerializeField] VolumeDetector detector;
 
+    [SerializeField] float volume_threshold = 1.0f;
+
+    private float last_volume = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +24,21 @@ public class ManipulateFromAudio : MonoBehaviour
     {
         float volume = detector.GetVolumeFromAudioClip(source.timeSamples, source.clip);
 
-        transform.localScale = Vector2.Lerp(minScale, maxScale, volume);
+        if(volume < volume_threshold)
+        {
+            volume = 0;
+        }
+
+        if(volume < last_volume)
+        {
+            //Add scale smoothing here
+        }
+        else
+        {
+            transform.localScale = Vector2.Lerp(minScale, maxScale, volume);
+        }
+
+
+        //last_volume = volume;
     }
 }
