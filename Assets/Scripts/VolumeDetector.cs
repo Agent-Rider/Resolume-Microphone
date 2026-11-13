@@ -4,7 +4,7 @@ public class VolumeDetector : MonoBehaviour
 {
     public int sample_window = 64;
     private string[] microphones;
-    private int currentMic = 0;
+    [SerializeField] int currentMic = 0;
     private AudioClip micStream;
     private bool inputChange = false;
 
