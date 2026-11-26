@@ -204,7 +204,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 71083498}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e32ce403343cdf4fad52c947b2c0043, type: 3}
   m_Name: 
@@ -221,7 +221,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 71083498}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c16ce698f2cab8949bb91dd0e9126cee, type: 3}
   m_Name: 
@@ -230,6 +230,8 @@ MonoBehaviour:
   minScale: {x: 1, y: 1}
   maxScale: {x: 2, y: 2}
   detector: {fileID: 1581582556}
+  volume_threshold: 1
+  volume_multiplier: 1
 --- !u!82 &71083505
 AudioSource:
   m_ObjectHideFlags: 0
@@ -759,6 +761,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeDetector
   sample_window: 64
+  currentMic: 0
 --- !u!4 &1581582557
 Transform:
   m_ObjectHideFlags: 0
