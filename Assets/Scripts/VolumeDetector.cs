@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class VolumeDetector : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class VolumeDetector : MonoBehaviour
     [SerializeField] int currentMic = 0;
     private AudioClip micStream;
     private bool inputChange = false;
+
+    [SerializeField] TMP_Text micText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,9 +22,9 @@ public class VolumeDetector : MonoBehaviour
             {
                 Debug.Log("Mic " + i + " = " + microphones[i]);
             }
-
-            MicrophoneToAudioClip();
         }
+
+        inputChange = true;
     }
 
     // Update is called once per frame
@@ -30,14 +33,19 @@ public class VolumeDetector : MonoBehaviour
         if(inputChange)
         {
             MicrophoneToAudioClip();
+            micText.text = "Current Mic: " + currentMic;
             inputChange = false;
         }
     }
 
     public void ChangeMic(int mic)
     {
-        currentMic = mic - 1;
-        inputChange = true;
+        if (mic < microphones.Length)
+        {
+            currentMic = mic; // - 1;
+                              //Debug.Log(currentMic);
+            inputChange = true;
+        }
     }
 
     public void MicrophoneToAudioClip()
